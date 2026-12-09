@@ -1,11 +1,11 @@
 # YouTube Downloader & Auto-Upscaler
 
-[![Download Windows](https://img.shields.io/badge/Download-Windows%20(64--bit)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/aanarewak/NAMA_BARU/releases/download/windows-v1.0.0/ScanproYT_Setup_v1.0.0.exe)
-[![Download Android](https://img.shields.io/badge/Download-Android%20(APK)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/aanarewak/NAMA_BARU/releases/download/android-v1.0.0/YouTube_Downloader_Android_v1.0.0.apk)
+[![Download Windows](https://img.shields.io/badge/Download-Windows%20(64--bit)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/aanarewak/YoutubeDownloader/releases/download/windows-v1.0.0/ScanproYT_Setup_v1.0.0.exe)
+[![Download Android](https://img.shields.io/badge/Download-Android%20(APK)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/aanarewak/YoutubeDownloader/releases/download/android-v1.0.0/YouTube_Downloader_Android_v1.0.0.apk)
 [![Donate Saweria](https://img.shields.io/badge/Donate-Saweria-F59E0B?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://saweria.co/aanarewak)
 
 ![Release](https://img.shields.io/badge/release-v1.0.0-blue?style=flat-square)
-![Downloads](https://img.shields.io/github/downloads/aanarewak/NAMA_BARU/total?style=flat-square&color=brightgreen)
+![Downloads](https://img.shields.io/github/downloads/aanarewak/YoutubeDownloader/total?style=flat-square&color=brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-lightgrey?style=flat-square)
 
 <table>
@@ -32,9 +32,9 @@
 
 ## Download
 
-* 🪟 **Windows 10/11 (64-bit):** Unduh langsung [`ScanproYT_Setup_v1.0.0.exe`](https://github.com/aanarewak/NAMA_BARU/releases/download/windows-v1.0.0/ScanproYT_Setup_v1.0.0.exe) ([Halaman Rilis Windows](https://github.com/aanarewak/NAMA_BARU/releases/tag/windows-v1.0.0))
-* 🤖 **Android (APK):** Unduh langsung [`YouTube_Downloader_Android_v1.0.0.apk`](https://github.com/aanarewak/NAMA_BARU/releases/download/android-v1.0.0/YouTube_Downloader_Android_v1.0.0.apk) ([Halaman Rilis Android](https://github.com/aanarewak/NAMA_BARU/releases/tag/android-v1.0.0))
-* 📦 **Semua Versi & Catatan Rilis:** Lihat di halaman [GitHub Releases](https://github.com/aanarewak/NAMA_BARU/releases)
+* 🪟 **Windows 10/11 (64-bit):** Unduh langsung [`ScanproYT_Setup_v1.0.0.exe`](https://github.com/aanarewak/YoutubeDownloader/releases/download/windows-v1.0.0/ScanproYT_Setup_v1.0.0.exe) ([Halaman Rilis Windows](https://github.com/aanarewak/YoutubeDownloader/releases/tag/windows-v1.0.0))
+* 🤖 **Android (APK):** Unduh langsung [`YouTube_Downloader_Android_v1.0.0.apk`](https://github.com/aanarewak/YoutubeDownloader/releases/download/android-v1.0.0/YouTube_Downloader_Android_v1.0.0.apk) ([Halaman Rilis Android](https://github.com/aanarewak/YoutubeDownloader/releases/tag/android-v1.0.0))
+* 📦 **Semua Versi & Catatan Rilis:** Lihat di halaman [GitHub Releases](https://github.com/aanarewak/YoutubeDownloader/releases)
 
 > **Catatan Instalasi:**
 > * **Windows:** Jika muncul peringatan biru *"Windows protected your PC"* dari SmartScreen, klik **More info** lalu pilih **Run anyway**.
