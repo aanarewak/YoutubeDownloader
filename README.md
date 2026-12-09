@@ -45,6 +45,11 @@
 * `desktop-windows/` — Aplikasi desktop Windows (Python, PySide6, PyInstaller, Inno Setup).
 * `mobile-android/` — Aplikasi mobile Android (Flutter, Kotlin, `youtubedl-android`, FFmpeg).
 
+
+## Code Signing Policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
 ---
 
 © 2026 Moh. Aan Khunaifi. All rights reserved.
