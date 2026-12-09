@@ -1,0 +1,18 @@
+# Python & Build Artifacts
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+build/
+dist/
+*.spec
+installer_output/
+
+# Biner besar (diunggah di menu GitHub Releases)
+desktop-windows/bin/*.exe
+
+# Android & IDE
+.gradle/
+.idea/
+.vscode/
+local.properties
