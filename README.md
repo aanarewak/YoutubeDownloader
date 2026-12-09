@@ -33,6 +33,7 @@
 ## Download
 
 * 🪟 **Windows 10/11 (64-bit):** Unduh langsung [`ScanproYT_Setup_v1.0.0.exe`](https://github.com/aanarewak/YoutubeDownloader/releases/download/windows-v1.0.0/ScanproYT_Setup_v1.0.0.exe) ([Halaman Rilis Windows](https://github.com/aanarewak/YoutubeDownloader/releases/tag/windows-v1.0.0))
+* 💼 **Windows Portable (ZIP):** Unduh langsung [`ScanproYT_Portable_v1.0.0.zip`](https://github.com/aanarewak/YoutubeDownloader/releases/download/windows-v1.0.0/ScanproYT_Portable_v1.0.0.zip) *(ekstrak & langsung jalankan)*
 * 🤖 **Android (APK):** Unduh langsung [`YouTube_Downloader_Android_v1.0.0.apk`](https://github.com/aanarewak/YoutubeDownloader/releases/download/android-v1.0.0/YouTube_Downloader_Android_v1.0.0.apk) ([Halaman Rilis Android](https://github.com/aanarewak/YoutubeDownloader/releases/tag/android-v1.0.0))
 * 📦 **Semua Versi & Catatan Rilis:** Lihat di halaman [GitHub Releases](https://github.com/aanarewak/YoutubeDownloader/releases)
 
