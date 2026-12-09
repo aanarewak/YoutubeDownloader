@@ -1,26 +1,21 @@
-# Contributing to ScanproYT
+# Contributing to YouTube Downloader & Auto-Upscaler
 
-Contributions to **ScanproYT** (https://github.com/aanarewak/YoutubeDownloader) are welcome, including bug reports, feature suggestions, documentation updates, and pull requests.
+Contributions to **YouTube Downloader & Auto-Upscaler** (https://github.com/aanarewak/YoutubeDownloader) are welcome—including bug reports, feature suggestions, documentation updates, and pull requests.
 
 ## Ways to Contribute
 
 - **Report Bugs:** Open an issue with steps to reproduce, expected behavior, and error logs.
-- **Suggest Enhancements:** Propose new features or hardware acceleration improvements.
-- **Submit Pull Requests:** Fork the repository, create a feature branch, and open a PR.
+- **Suggest Enhancements:** Propose new features, UI improvements, or hardware upscaling optimizations.
+- **Submit Pull Requests:** Fork the repository, create a feature branch, and submit a PR.
 
 ## Development Setup
 
-- **Python 3.10+** (FastAPI, Uvicorn, `yt-dlp`)
-- **FFmpeg** available in system `PATH`
-- **Flutter SDK** (for Windows Desktop & Android client)
-- **Inno Setup 6** (optional, for compiling the Windows installer)
+- **Windows Desktop (`desktop-windows/`):** Python 3.10+, PySide6, `yt-dlp`, FFmpeg, PyInstaller, Inno Setup 6.
+- **Android Mobile (`mobile-android/`):** Flutter SDK, Android SDK / Kotlin, `youtubedl-android`, FFmpeg.
 
 ### Workflow
 
-```bash
-git clone [https://github.com/aanarewak/YoutubeDownloader.git](https://github.com/aanarewak/YoutubeDownloader.git)
-cd YoutubeDownloader
-git checkout -b feat/your-feature-name
-```
-
-Keep commits focused and do not commit `.env` files, secrets, or compiled binaries.
+1. Fork the repository and clone `https://github.com/aanarewak/YoutubeDownloader.git`.
+2. Create a dedicated feature branch (`git checkout -b feat/your-feature`).
+3. Test your changes on Windows and/or Android before opening a Pull Request.
+4. Do not commit `.env` files, API keys, signing keystores, or compiled build artifacts.
