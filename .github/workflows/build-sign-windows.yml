@@ -5,6 +5,9 @@ on:
     tags:
       - "windows-v*"
 
+permissions:
+  contents: write
+
 jobs:
   build-and-sign:
     runs-on: windows-latest
@@ -21,28 +24,53 @@ jobs:
         run: |
           cd desktop-windows
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pyinstaller
+          if (Test-Path "requirements.txt") {
+            pip install -r requirements.txt
+          } else {
+            pip install PySide6 yt-dlp
+          }
+          pip install pyinstaller
+
+      - name: Ensure FFmpeg binaries exist
+        run: |
+          cd desktop-windows
+          if (-not (Test-Path "bin\ffmpeg.exe")) {
+            New-Item -ItemType Directory -Force -Path "bin" | Out-Null
+            Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile "ffmpeg.zip"
+            Expand-Archive -Path "ffmpeg.zip" -DestinationPath "ffmpeg_tmp" -Force
+            $ffBin = Get-ChildItem -Path "ffmpeg_tmp" -Recurse -Filter "ffmpeg.exe" | Select-Object -First 1
+            if ($ffBin) { Copy-Item $ffBin.FullName "bin\ffmpeg.exe" -Force }
+            $fpBin = Get-ChildItem -Path "ffmpeg_tmp" -Recurse -Filter "ffprobe.exe" | Select-Object -First 1
+            if ($fpBin) { Copy-Item $fpBin.FullName "bin\ffprobe.exe" -Force }
+            Remove-Item "ffmpeg.zip", "ffmpeg_tmp" -Recurse -Force
+          }
 
       - name: Build executable with PyInstaller
         run: |
           cd desktop-windows
+          $extraArgs = @("--add-data", "assets;assets")
+          if (Test-Path "bin") { $extraArgs += @("--add-data", "bin;bin") }
+          if (Test-Path "presets") { $extraArgs += @("--add-data", "presets;presets") }
+
           pyinstaller --noconfirm --clean --onedir --windowed `
             --name "ScanproYT" `
             --icon "assets\app_icon.ico" `
             --version-file "version_info.txt" `
-            --add-data "assets;assets" `
-            --add-data "bin;bin" `
-            --add-data "presets;presets" `
+            @extraArgs `
             main.py
 
       - name: Compile Inno Setup installer
         run: |
           cd desktop-windows
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer.iss"
+          $exe = Get-ChildItem "installer_output\*.exe" | Select-Object -First 1
+          echo "INSTALLER_PATH=$($exe.FullName)" >> $env:GITHUB_ENV
+          echo "INSTALLER_NAME=$($exe.Name)" >> $env:GITHUB_ENV
 
-      # Aktifkan langkah SignPath di bawah ini setelah permohonan SignPath Foundation disetujui
-      # dan GitHub Secrets SIGNPATH_API_TOKEN, SIGNPATH_ORG_ID, SIGNPATH_PROJECT_SLUG,
-      # SIGNPATH_SIGNING_POLICY_SLUG sudah diisi.
+      # =========================================================================
+      # AKTIFKAN BLOK DI BAWAH INI SETELAH EMAIL PERSETUJUAN SIGNPATH DITERIMA
+      # (Hapus tanda # pada baris-baris di bawah & isi 4 GitHub Secrets)
+      # =========================================================================
       # - name: Sign installer via SignPath
       #   uses: SignPath/github-action-submit-signing-request@v1
       #   with:
@@ -50,10 +78,17 @@ jobs:
       #     organization-id: ${{ secrets.SIGNPATH_ORG_ID }}
       #     project-slug: ${{ secrets.SIGNPATH_PROJECT_SLUG }}
       #     signing-policy-slug: ${{ secrets.SIGNPATH_SIGNING_POLICY_SLUG }}
-      #     artifact-path: desktop-windows/installer_output/*.exe
+      #     input-artifact-path: ${{ env.INSTALLER_PATH }}
+      #     output-artifact-path: signed_output/${{ env.INSTALLER_NAME }}
+      #     wait-for-completion: true
+      #
+      # - name: Publish signed installer to GitHub Release
+      #   uses: softprops/action-gh-release@v2
+      #   with:
+      #     files: signed_output/${{ env.INSTALLER_NAME }}
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
           name: windows-installer
-          path: desktop-windows/installer_output/*.exe
+          path: ${{ env.INSTALLER_PATH }}
