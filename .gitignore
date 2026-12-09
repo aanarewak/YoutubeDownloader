@@ -16,3 +16,4 @@ desktop-windows/bin/*.exe
 .idea/
 .vscode/
 local.properties
+release_output/
