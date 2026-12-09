@@ -1,16 +1,50 @@
 # YouTube Downloader & Auto-Upscaler
 
-Aplikasi pengunduh video & audio YouTube lintas platform (Windows & Android) dengan fitur **Auto-Upscaling**, dukungan **Playlist Multi-Select**, **Browser YT Tanpa Iklan**, serta **Login Akun Google** terintegrasi.
+[![Download Windows](https://img.shields.io/badge/Download-Windows%20(64--bit)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/aanarewak/ytdownloader/releases/download/windows-v1.0.0/ScanproYT_Setup_v1.0.0.exe)
+[![Download Android](https://img.shields.io/badge/Download-Android%20(APK)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/aanarewak/ytdownloader/releases/download/android-v1.0.0/YouTube_Downloader_Android_v1.0.0.apk)
+[![Donate Saweria](https://img.shields.io/badge/Donate-Saweria-F59E0B?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://saweria.co/aanarewak)
+
+![Release](https://img.shields.io/badge/release-v1.0.0-blue?style=flat-square)
+![Downloads](https://img.shields.io/github/downloads/aanarewak/ytdownloader/total?style=flat-square&color=brightgreen)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-lightgrey?style=flat-square)
+
+<table>
+  <tr>
+    <td align="center">
+      Pengembangan aplikasi ini sepenuhnya gratis dan didukung oleh komunitas. <a href="https://saweria.co/aanarewak"><b>Dukung pengembang melalui Saweria!</b></a>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="mobile-android/assets/app_icon.png" width="160" alt="YouTube Downloader Logo" />
+</p>
+
+**YouTube Downloader & Auto-Upscaler** adalah aplikasi pengunduh video dan audio YouTube lintas platform (**Windows** & **Android**) yang dilengkapi fitur **Auto-Upscaling** (NVENC / QSV / AMF / CPU), dukungan **Playlist Multi-Select**, **Browser YT Tanpa Iklan**, serta **Login Akun Google** terintegrasi.
+
+### Fitur Utama
+
+* **Resolusi Asli & Auto-Upscale:** Mendukung pengunduhan video hingga kualitas tertinggi (`1080p60` / `4K`) serta peningkatan resolusi otomatis (*upscaling*) menggunakan FFmpeg.
+* **Ekstraksi Audio MP3:** Konversi langsung ke format `MP3 192kbps` lengkap dengan metadata dan *thumbnail*.
+* **Playlist Multi-Select & Antrean Paralel:** Pilih beberapa video sekaligus dari tautan *playlist* dan unduh secara bersamaan.
+* **Integrasi Share & Browser Tanpa Iklan (Android):** Bagikan tautan langsung dari aplikasi YouTube resmi atau jelajahi YouTube melalui tab browser bawaan bebas iklan.
+* **Login Akun Google Terintegrasi:** Akses video terbatas usia maupun konten yang memerlukan autentikasi akun.
 
 ## Download
 
-- **Windows 10/11 (64-bit):** Unduh `ScanproYT_Setup_v1.0.0.exe` di halaman [GitHub Releases](https://github.com/aanarewak/ytdownloader/releases).
-- **Android (APK):** Unduh `YouTube_Downloader_Android_v1.0.0.apk` di halaman [GitHub Releases](https://github.com/aanarewak/ytdownloader/releases).
+* 🪟 **Windows 10/11 (64-bit):** Unduh langsung [`ScanproYT_Setup_v1.0.0.exe`](https://github.com/aanarewak/ytdownloader/releases/download/windows-v1.0.0/ScanproYT_Setup_v1.0.0.exe) ([Halaman Rilis Windows](https://github.com/aanarewak/ytdownloader/releases/tag/windows-v1.0.0))
+* 🤖 **Android (APK):** Unduh langsung [`YouTube_Downloader_Android_v1.0.0.apk`](https://github.com/aanarewak/ytdownloader/releases/download/android-v1.0.0/YouTube_Downloader_Android_v1.0.0.apk) ([Halaman Rilis Android](https://github.com/aanarewak/ytdownloader/releases/tag/android-v1.0.0))
+* 📦 **Semua Versi & Catatan Rilis:** Lihat di halaman [GitHub Releases](https://github.com/aanarewak/ytdownloader/releases)
+
+> **Catatan Instalasi:**
+> * **Windows:** Jika muncul peringatan biru *"Windows protected your PC"* dari SmartScreen, klik **More info** lalu pilih **Run anyway**.
+> * **Android:** Jika muncul pemberitahuan Play Protect saat memasang APK di luar Play Store, ketuk **Detail selengkapnya** lalu pilih **Tetap instal**.
 
 ## Struktur Repositori
 
-- `desktop-windows/` — Aplikasi desktop Windows (Python, PySide6, PyInstaller, Inno Setup).
-- `mobile-android/` — Aplikasi mobile Android (Flutter, Kotlin, `youtubedl-android`, FFmpeg).
+* `desktop-windows/` — Aplikasi desktop Windows (Python, PySide6, PyInstaller, Inno Setup).
+* `mobile-android/` — Aplikasi mobile Android (Flutter, Kotlin, `youtubedl-android`, FFmpeg).
 
 ---
+
 © 2026 Moh. Aan Khunaifi. All rights reserved.
