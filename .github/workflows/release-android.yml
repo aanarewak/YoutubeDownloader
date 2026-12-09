@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   build-android:
@@ -81,12 +82,19 @@ jobs:
           cd release-assets
           sha256sum "YouTube_Downloader_Android_v${VER}.apk" > SHA256SUMS.txt
 
+      - name: Install Cosign (Sigstore)
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign Release Assets with Sigstore
+        shell: bash
+        working-directory: release-assets
+        run: |
+          for f in *; do cosign sign-blob --yes --bundle "${f}.sigstore.json" "$f"; done
+
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: "YouTube Downloader Android v${{ steps.meta.outputs.version }}"
           generate_release_notes: true
-          files: |
-            release-assets/YouTube_Downloader_Android_v${{ steps.meta.outputs.version }}.apk
-            release-assets/SHA256SUMS.txt
+          files: release-assets/*
