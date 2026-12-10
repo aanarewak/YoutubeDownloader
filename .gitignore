@@ -21,3 +21,8 @@ release_output/
 # Android Release Signing Keys
 *.jks
 key.properties
+
+# Local Secrets & Build Outputs
+Token GITHUB.txt
+portable_output/
+*.ps1
