@@ -365,7 +365,7 @@ if __name__ == "__main__":
     QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
     if os.name == "nt":
         try:
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Scanpro.YouTubeDownloader.1.0.1.1")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Scanpro.YouTubeDownloader.1.0.1")
         except Exception:
             pass
     app = QApplication(sys.argv)

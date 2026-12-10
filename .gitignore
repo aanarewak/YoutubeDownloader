@@ -17,3 +17,7 @@ desktop-windows/bin/*.exe
 .vscode/
 local.properties
 release_output/
+
+# Android Release Signing Keys
+*.jks
+key.properties

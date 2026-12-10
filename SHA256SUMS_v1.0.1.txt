@@ -1,0 +1,7 @@
+Scanpro YouTube Downloader & Auto-Upscaler v1.0.1 - SHA-256 Checksums
+========================================================================
+Windows Installer : ScanproYT_Setup_v1.0.0.exe
+SHA-256 Windows   : 2349413277567C23FF67F047919ECD6D2E81A40D8E054CFA8875386E9B7E10BF
+
+Android APK       : YouTube_Downloader_Android_v1.0.1.apk
+SHA-256 Android   : 53FD78F1CF57787C47884FF83F28AD1A7A39613537E8D5400935872B14485D70
