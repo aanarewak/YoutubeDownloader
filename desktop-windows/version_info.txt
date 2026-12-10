@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(1, 0, 0, 0),
-    prodvers=(1, 0, 0, 0),
+    filevers=(1, 0, 1, 0),
+    prodvers=(1, 0, 1, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -16,12 +16,12 @@ VSVersionInfo(
         [
           StringStruct(u'CompanyName', u'Moh. Aan Khunaifi'),
           StringStruct(u'FileDescription', u'Scanpro YouTube Downloader & Auto-Upscaler'),
-          StringStruct(u'FileVersion', u'1.0.0.0'),
+          StringStruct(u'FileVersion', u'1.0.1.0'),
           StringStruct(u'InternalName', u'ScanproYT'),
           StringStruct(u'LegalCopyright', u'Copyright (C) 2026 Moh. Aan Khunaifi'),
           StringStruct(u'OriginalFilename', u'ScanproYT.exe'),
           StringStruct(u'ProductName', u'Scanpro YT Downloader'),
-          StringStruct(u'ProductVersion', u'1.0.0.0')
+          StringStruct(u'ProductVersion', u'1.0.1.0')
         ]
       )
     ]),

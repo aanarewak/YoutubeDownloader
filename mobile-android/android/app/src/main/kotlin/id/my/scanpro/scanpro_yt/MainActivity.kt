@@ -200,6 +200,11 @@ class MainActivity : FlutterActivity() {
                         result.success(openMediaFile(filePath))
                     }
 
+                    "installApk" -> {
+                        val apkPath = call.argument<String>("apkPath") ?: ""
+                        result.success(triggerApkInstall(apkPath))
+                    }
+
                     "openFolder" -> {
                         val folderPath = call.argument<String>("folderPath") ?: getPublicDownloadDir().absolutePath
                         result.success(openDownloadFolder(folderPath))
@@ -610,6 +615,36 @@ class MainActivity : FlutterActivity() {
         )
         taskStates[taskId] = payload
         mainHandler.post { eventSink?.success(payload) }
+    }
+
+    private fun triggerApkInstall(apkPath: String): String {
+        return try {
+            val file = File(apkPath)
+            if (!file.exists()) return "FILE_NOT_FOUND"
+
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                if (!packageManager.canRequestPackageInstalls()) {
+                    val permIntent = Intent(
+                        android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:$packageName")
+                    ).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    startActivity(permIntent)
+                    return "NEED_PERMISSION"
+                }
+            }
+
+            val uri: Uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            "STARTED"
+        } catch (t: Throwable) {
+            "ERROR: ${t.message}"
+        }
     }
 
     private fun openMediaFile(path: String): Boolean {

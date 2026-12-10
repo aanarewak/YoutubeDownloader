@@ -144,6 +144,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const String kAppVersion = '1.0.1';
+  static const String kGithubRepo = 'aanarewak/youtube-downloader';
   static const MethodChannel _engine = MethodChannel('id.my.scanpro.scanpro_yt/engine');
   static const EventChannel _progressChannel = EventChannel('id.my.scanpro.scanpro_yt/progress');
   static const EventChannel _shareChannel = EventChannel('id.my.scanpro.scanpro_yt/share');
@@ -435,6 +437,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     });
 
+    unawaited(_checkForAppUpdate());
     unawaited(_engine.invokeMethod('initEngine').then((_) {
       _engine.invokeMethod('updateYtDlp').catchError((_) {});
     }).catchError((_) {}));
@@ -529,6 +532,207 @@ class _HomeScreenState extends State<HomeScreen> {
     _shareSub?.cancel();
     _urlCtrl.dispose();
     super.dispose();
+  }
+
+  bool _isNewerVersion(String remote, String local) {
+    final rParts = remote.replaceAll(RegExp(r'[^0-9.]'), '').split('.');
+    final lParts = local.replaceAll(RegExp(r'[^0-9.]'), '').split('.');
+    final maxLen = rParts.length > lParts.length ? rParts.length : lParts.length;
+    for (int i = 0; i < maxLen; i++) {
+      final r = i < rParts.length ? (int.tryParse(rParts[i]) ?? 0) : 0;
+      final l = i < lParts.length ? (int.tryParse(lParts[i]) ?? 0) : 0;
+      if (r > l) return true;
+      if (r < l) return false;
+    }
+    return false;
+  }
+
+  Future<void> _checkForAppUpdate() async {
+    try {
+      final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+      final req = await client.getUrl(
+        Uri.parse('https://api.github.com/repos/$kGithubRepo/releases?per_page=15'),
+      );
+      req.headers.set('User-Agent', 'ScanproYT-Android-Updater');
+      req.headers.set('Accept', 'application/vnd.github+json');
+      final resp = await req.close();
+      if (resp.statusCode != 200) return;
+
+      final body = await resp.transform(utf8.decoder).join();
+      final releases = jsonDecode(body);
+      if (releases is! List) return;
+
+      String bestVer = kAppVersion;
+      String? apkUrl;
+      String releaseNotes = '';
+
+      for (final rel in releases) {
+        if (rel is! Map || rel['draft'] == true || rel['prerelease'] == true) continue;
+        final tag = (rel['tag_name'] ?? '').toString();
+        if (!tag.toLowerCase().startsWith('android-v')) continue;
+
+        final ver = tag.replaceFirst(RegExp(r'^android-v', caseSensitive: false), '');
+        if (_isNewerVersion(ver, bestVer)) {
+          final assets = rel['assets'];
+          if (assets is List) {
+            for (final asset in assets) {
+              if (asset is Map) {
+                final name = (asset['name'] ?? '').toString().toLowerCase();
+                final dlUrl = (asset['browser_download_url'] ?? '').toString();
+                if (name.endsWith('.apk') && dlUrl.isNotEmpty) {
+                  bestVer = ver;
+                  apkUrl = dlUrl;
+                  releaseNotes = (rel['body'] ?? '').toString();
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      if (apkUrl != null && mounted) {
+        await _showForcedUpdateDialog(bestVer, apkUrl, releaseNotes);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _showForcedUpdateDialog(String newVersion, String apkUrl, String notes) async {
+    double dlProgress = 0.0;
+    String statusText = 'Mengunduh pembaruan v$newVersion...';
+    String? downloadedApkPath;
+    bool isDownloading = true;
+    bool startedDownload = false;
+
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) {
+          Future<void> runDownloadAndInstall() async {
+            setDialogState(() {
+              isDownloading = true;
+              dlProgress = 0.0;
+              statusText = 'Menghubungkan ke server GitHub...';
+            });
+            try {
+              final cacheDir = await getTemporaryDirectory();
+              final savePath = '${cacheDir.path}/ScanproYT_update_v$newVersion.apk';
+              final outFile = File(savePath);
+              if (await outFile.exists()) await outFile.delete();
+
+              final client = HttpClient();
+              final req = await client.getUrl(Uri.parse(apkUrl));
+              req.headers.set('User-Agent', 'ScanproYT-Android-Updater');
+              final resp = await req.close();
+
+              final totalBytes = resp.contentLength;
+              int receivedBytes = 0;
+              final sink = outFile.openWrite();
+
+              await for (final chunk in resp) {
+                sink.add(chunk);
+                receivedBytes += chunk.length;
+                if (totalBytes > 0 && ctx.mounted) {
+                  setDialogState(() {
+                    dlProgress = (receivedBytes / totalBytes).clamp(0.0, 1.0);
+                    final mbDone = (receivedBytes / (1024 * 1024)).toStringAsFixed(1);
+                    final mbTotal = (totalBytes / (1024 * 1024)).toStringAsFixed(1);
+                    statusText = 'Mengunduh: $mbDone MB / $mbTotal MB';
+                  });
+                }
+              }
+              await sink.close();
+              downloadedApkPath = savePath;
+
+              if (ctx.mounted) {
+                setDialogState(() {
+                  isDownloading = false;
+                  dlProgress = 1.0;
+                  statusText = 'Unduhan selesai. Membuka installer...';
+                });
+              }
+
+              final installRes = await _engine.invokeMethod<String>('installApk', {'apkPath': savePath});
+              if (installRes == 'NEED_PERMISSION' && ctx.mounted) {
+                setDialogState(() {
+                  statusText = 'Aktifkan izin "Instal aplikasi tidak dikenal", lalu ketuk Pasang Pembaruan.';
+                });
+              }
+            } catch (e) {
+              if (ctx.mounted) {
+                setDialogState(() {
+                  isDownloading = false;
+                  statusText = 'Gagal mengunduh: $e';
+                });
+              }
+            }
+          }
+
+          if (!startedDownload) {
+            startedDownload = true;
+            Future.microtask(runDownloadAndInstall);
+          }
+
+          return PopScope(
+            canPop: false,
+            child: AlertDialog(
+              title: Row(
+                children: [
+                  const Icon(Icons.system_update_rounded, color: Color(0xFFF59E0B)),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text('Update Wajib v$newVersion')),
+                ],
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Versi terbaru aplikasi tersedia di GitHub. Aplikasi sedang memperbarui komponen secara otomatis.',
+                    style: TextStyle(fontSize: 13),
+                  ),
+                  if (notes.trim().isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Container(
+                      constraints: const BoxConstraints(maxHeight: 110),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: Colors.black12,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: SingleChildScrollView(
+                        child: Text(notes, style: const TextStyle(fontSize: 11)),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  LinearProgressIndicator(value: dlProgress > 0 ? dlProgress : null),
+                  const SizedBox(height: 8),
+                  Text(statusText, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                ],
+              ),
+              actions: [
+                if (!isDownloading && downloadedApkPath != null)
+                  FilledButton.icon(
+                    onPressed: () async {
+                      await _engine.invokeMethod<String>('installApk', {'apkPath': downloadedApkPath});
+                    },
+                    icon: const Icon(Icons.install_mobile_rounded),
+                    label: const Text('Pasang Pembaruan'),
+                  )
+                else if (!isDownloading)
+                  FilledButton.icon(
+                    onPressed: runDownloadAndInstall,
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: const Text('Coba Unduh Lagi'),
+                  ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 
   String _buildCopyrightText() {

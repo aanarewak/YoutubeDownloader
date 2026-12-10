@@ -1,4 +1,6 @@
 [Setup]
+CloseApplications=yes
+RestartApplications=yes
 AppId={{8E4A9B21-4C3D-4F1A-9B7E-2D6F8A1C3E50}
 AppName=Scanpro YouTube Downloader & Auto-Upscaler
 AppVersion=1.0.0

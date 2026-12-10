@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 from core.config import AppConfig, is_windows_dark_mode
 from core.engine import InfoWorker, UpdateYtDlpWorker, detect_hardware_encoder
 from core.paths import get_icon_path
+from core.updater import check_for_forced_update
 from ui.dialogs import ErrorDialog, GoogleLoginDialog, PlaylistDialog, SettingsDialog, SingleVideoDialog
 from ui.icons import (
     build_app_icon, build_hero_logo, icon_arrow_right, icon_key_user,
@@ -364,7 +365,7 @@ if __name__ == "__main__":
     QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
     if os.name == "nt":
         try:
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Scanpro.YouTubeDownloader.1.0")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Scanpro.YouTubeDownloader.1.0.1.1")
         except Exception:
             pass
     app = QApplication(sys.argv)
@@ -373,4 +374,5 @@ if __name__ == "__main__":
     app.setWindowIcon(app_icon)
     win = ScanproMainWindow(app_icon)
     win.show()
+    check_for_forced_update(win)
     sys.exit(app.exec())
