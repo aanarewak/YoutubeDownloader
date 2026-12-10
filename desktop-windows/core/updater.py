@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
 )
 
 APP_VERSION = "1.0.1"
-GITHUB_REPO = "aanarewak/youtube-downloader"
+GITHUB_REPO = "aanarewak/YoutubeDownloader"
 
 
 def _is_newer_version(remote: str, local: str) -> bool:

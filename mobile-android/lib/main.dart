@@ -145,7 +145,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   static const String kAppVersion = '1.0.1';
-  static const String kGithubRepo = 'aanarewak/youtube-downloader';
+  static const String kGithubRepo = 'aanarewak/YoutubeDownloader';
   static const MethodChannel _engine = MethodChannel('id.my.scanpro.scanpro_yt/engine');
   static const EventChannel _progressChannel = EventChannel('id.my.scanpro.scanpro_yt/progress');
   static const EventChannel _shareChannel = EventChannel('id.my.scanpro.scanpro_yt/share');
