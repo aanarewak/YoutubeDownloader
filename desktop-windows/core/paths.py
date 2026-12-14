@@ -46,10 +46,15 @@ def get_ffmpeg_path(custom_path: str = "") -> str:
 
 
 def get_js_runtime_spec() -> str:
-    qjs = get_bundled_bin_dir() / "qjs.exe"
-    if qjs.exists():
-        return f"quickjs:{qjs}"
     local_bin = get_app_data_dir() / "bin"
+    local_bin.mkdir(parents=True, exist_ok=True)
+    target_qjs = local_bin / "qjs.exe"
+    bundled_qjs = get_bundled_bin_dir() / "qjs.exe"
+    if bundled_qjs.exists():
+        if (not target_qjs.exists()) or (bundled_qjs.stat().st_size != target_qjs.stat().st_size):
+            shutil.copy2(bundled_qjs, target_qjs)
+    if target_qjs.exists():
+        return f"quickjs:{target_qjs}"
     local_deno = local_bin / "deno.exe"
     if local_deno.exists() and local_deno.stat().st_size > 10_000_000:
         return f"deno:{local_deno}"
