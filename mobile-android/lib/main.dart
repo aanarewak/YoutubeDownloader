@@ -617,7 +617,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Text('Scanpro YT Downloader', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                  Text('Versi v$kAppVersion â€¢ Android', style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant)),
+                  Text('Versi v$kAppVersion \u2022 Android', style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant)),
                 ],
               ),
             ),
@@ -631,11 +631,11 @@ class _HomeScreenState extends State<HomeScreen> {
               Text('Pengembang: Moh. Aan Khunaifi (Scanpro)', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
               SizedBox(height: 10),
               Text(
-                'â€¢ Unduh video YouTube hingga 1080p60 / 4K & audio MP3 192kbps\n'
-                'â€¢ Playlist multi-select dengan antrean paralel\n'
-                'â€¢ Auto-Upscale video langsung di perangkat via FFmpeg\n'
-                'â€¢ Browser YT Tanpa Iklan (No Ads) & integrasi menu Share YouTube\n'
-                'â€¢ Login Akun Google & Auto-Update otomatis dari GitHub',
+                '\u2022 Unduh video YouTube hingga 1080p60 / 4K & audio MP3 192kbps\n'
+                '\u2022 Playlist multi-select dengan antrean paralel\n'
+                '\u2022 Auto-Upscale video langsung di perangkat via FFmpeg\n'
+                '\u2022 Browser YT Tanpa Iklan (No Ads) & integrasi menu Share YouTube\n'
+                '\u2022 Login Akun Google & Auto-Update otomatis dari GitHub',
                 style: TextStyle(fontSize: 12.5, height: 1.45),
               ),
             ],
@@ -955,7 +955,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${meta['author'] ?? 'YouTube'} • ${_formatDuration(meta['duration'])}',
+                            '${meta['author'] ?? 'YouTube'} \u2022 ${_formatDuration(meta['duration'])}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(fontSize: 12, color: Theme.of(ctx).hintColor),
@@ -1112,7 +1112,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                             ),
                             subtitle: Text(
-                              '${item['author']} • ${_formatDuration(item['duration'])}',
+                              '${item['author']} \u2022 ${_formatDuration(item['duration'])}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(fontSize: 11),

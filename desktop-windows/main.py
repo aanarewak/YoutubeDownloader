@@ -66,7 +66,7 @@ class ScanproMainWindow(QMainWindow):
         start_year = 2026
         now_year = datetime.now().year
         year_text = f"{start_year}–{now_year}" if now_year > start_year else str(now_year)
-        return f"© 2026 - {year_text} Moh. Aan Khunaifi • Scanpro YT Downloader. All rights reserved."
+        return f"© 2026 - {year_text} Moh. Aan Khunaifi \u2022 Scanpro YT Downloader. All rights reserved."
 
     def _setup_ui(self):
         root = QWidget()
@@ -247,7 +247,7 @@ class ScanproMainWindow(QMainWindow):
         title_box.setSpacing(2)
         t1 = QLabel("<b>Scanpro YouTube Downloader & Auto-Upscaler</b>")
         t1.setStyleSheet("font-size: 14px;")
-        t2 = QLabel(f"Versi v{APP_VERSION} (Windows 64-bit) â€¢ Oleh Moh. Aan Khunaifi")
+        t2 = QLabel(f"Versi v{APP_VERSION} (Windows 64-bit) \u2022 Oleh Moh. Aan Khunaifi")
         t2.setStyleSheet(f"font-size: 11px; color: {sub};")
         title_box.addWidget(t1)
         title_box.addWidget(t2)
@@ -256,17 +256,17 @@ class ScanproMainWindow(QMainWindow):
 
         desc = QLabel(
             "Aplikasi pengunduh video & audio YouTube berkecepatan tinggi dengan fitur:\n"
-            "â€¢ Unduh video hingga 1080p60 / 4K & ekstraksi audio MP3 192kbps\n"
-            "â€¢ Dukungan Playlist multi-select dengan antrean paralel\n"
-            "â€¢ Auto-Upscale video (NVIDIA NVENC / Intel QSV / AMD AMF / CPU)\n"
-            "â€¢ Integrasi Login Akun Google & Auto-Update otomatis dari GitHub"
+            "\u2022 Unduh video hingga 1080p60 / 4K & ekstraksi audio MP3 192kbps\n"
+            "\u2022 Dukungan Playlist multi-select dengan antrean paralel\n"
+            "\u2022 Auto-Upscale video (NVIDIA NVENC / Intel QSV / AMD AMF / CPU)\n"
+            "\u2022 Integrasi Login Akun Google & Auto-Update otomatis dari GitHub"
         )
         desc.setWordWrap(True)
         desc.setStyleSheet(f"background-color: {card}; border-radius: 8px; padding: 12px; font-size: 12px;")
         lay.addWidget(desc)
 
         btn_row = QHBoxLayout()
-        gh_btn = QPushButton("GitHub Repo")
+        gh_btn = QPushButton("GitHub")
         gh_btn.setCursor(Qt.PointingHandCursor)
         gh_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://github.com/aanarewak/YoutubeDownloader")))
 
