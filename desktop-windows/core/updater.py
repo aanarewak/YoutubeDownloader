@@ -179,12 +179,12 @@ class ForcedUpdateDialog(QDialog):
         bat_lines = [
             "@echo off",
             "timeout /t 2 /nobreak >nul",
-            f"start /wait "" "{installer_path}" /SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS",
+            f'start /wait "" "{installer_path}" /SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS',
             "timeout /t 2 /nobreak >nul",
         ]
         if target_exe:
-            bat_lines.append(f"tasklist /FI "IMAGENAME eq ScanproYT.exe" | find /I "ScanproYT.exe" >nul || start "" "{target_exe}"")
-        bat_lines.append("del ""%~f0""")
+            bat_lines.append(f'tasklist /FI "IMAGENAME eq ScanproYT.exe" | find /I "ScanproYT.exe" >nul || start "" "{target_exe}"')
+        bat_lines.append('del "%~f0"')
 
         with open(bat_path, "w", encoding="utf-8") as bf:
             bf.write("\r\n".join(bat_lines))
