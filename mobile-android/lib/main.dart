@@ -144,7 +144,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  static const String kAppVersion = '1.0.2';
+  static const String kAppVersion = '1.0.3';
   static const String kGithubRepo = 'aanarewak/YoutubeDownloader';
   static const MethodChannel _engine = MethodChannel('id.my.scanpro.scanpro_yt/engine');
   static const EventChannel _progressChannel = EventChannel('id.my.scanpro.scanpro_yt/progress');
@@ -715,6 +715,7 @@ class _HomeScreenState extends State<HomeScreen> {
               }
 
               final installRes = await _engine.invokeMethod<String>('installApk', {'apkPath': savePath});
+              if (installRes != null && installRes.startsWith('ERROR') && ctx.mounted) { setDialogState(() { statusText = 'Gagal membuka installer: $installRes'; }); }
               if (installRes == 'NEED_PERMISSION' && ctx.mounted) {
                 setDialogState(() {
                   statusText = 'Aktifkan izin "Instal aplikasi tidak dikenal", lalu ketuk Pasang Pembaruan.';

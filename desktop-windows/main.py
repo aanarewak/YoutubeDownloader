@@ -1,7 +1,7 @@
 try:
     from core.updater import APP_VERSION
 except Exception:
-    APP_VERSION = "1.0.2"
+    APP_VERSION = "1.0.3"
 
 import ctypes
 import os
@@ -219,6 +219,73 @@ class ScanproMainWindow(QMainWindow):
         main_layout.addWidget(self.footer_bar)
         self.setCentralWidget(root)
 
+    def _show_about_dialog(self):
+        from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton
+        from PySide6.QtGui import QDesktopServices
+        from PySide6.QtCore import QUrl
+
+        dlg = QDialog(self)
+        dlg.setWindowTitle("About - Scanpro YT Downloader")
+        dlg.setFixedWidth(450)
+
+        bg = "#18181b" if self.is_dark else "#ffffff"
+        fg = "#f4f4f6" if self.is_dark else "#18181b"
+        sub = "#a1a1aa" if self.is_dark else "#52525b"
+        card = "#27272a" if self.is_dark else "#f4f4f5"
+        dlg.setStyleSheet(f"QDialog {{ background-color: {bg}; color: {fg}; }} QLabel {{ color: {fg}; }}")
+
+        lay = QVBoxLayout(dlg)
+        lay.setContentsMargins(22, 20, 22, 20)
+        lay.setSpacing(12)
+
+        hdr = QHBoxLayout()
+        ico_lbl = QLabel()
+        ico_lbl.setPixmap(self.windowIcon().pixmap(48, 48))
+        hdr.addWidget(ico_lbl)
+
+        title_box = QVBoxLayout()
+        title_box.setSpacing(2)
+        t1 = QLabel("<b>Scanpro YouTube Downloader & Auto-Upscaler</b>")
+        t1.setStyleSheet("font-size: 14px;")
+        t2 = QLabel(f"Versi v{APP_VERSION} (Windows 64-bit) â€¢ Oleh Moh. Aan Khunaifi")
+        t2.setStyleSheet(f"font-size: 11px; color: {sub};")
+        title_box.addWidget(t1)
+        title_box.addWidget(t2)
+        hdr.addLayout(title_box, 1)
+        lay.addLayout(hdr)
+
+        desc = QLabel(
+            "Aplikasi pengunduh video & audio YouTube berkecepatan tinggi dengan fitur:\n"
+            "â€¢ Unduh video hingga 1080p60 / 4K & ekstraksi audio MP3 192kbps\n"
+            "â€¢ Dukungan Playlist multi-select dengan antrean paralel\n"
+            "â€¢ Auto-Upscale video (NVIDIA NVENC / Intel QSV / AMD AMF / CPU)\n"
+            "â€¢ Integrasi Login Akun Google & Auto-Update otomatis dari GitHub"
+        )
+        desc.setWordWrap(True)
+        desc.setStyleSheet(f"background-color: {card}; border-radius: 8px; padding: 12px; font-size: 12px;")
+        lay.addWidget(desc)
+
+        btn_row = QHBoxLayout()
+        gh_btn = QPushButton("GitHub Repo")
+        gh_btn.setCursor(Qt.PointingHandCursor)
+        gh_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://github.com/aanarewak/YoutubeDownloader")))
+
+        sw_btn = QPushButton("Dukung (Saweria)")
+        sw_btn.setCursor(Qt.PointingHandCursor)
+        sw_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://saweria.co/aanarewak")))
+
+        close_btn = QPushButton("Tutup")
+        close_btn.setCursor(Qt.PointingHandCursor)
+        close_btn.clicked.connect(dlg.accept)
+
+        btn_row.addWidget(gh_btn)
+        btn_row.addWidget(sw_btn)
+        btn_row.addStretch(1)
+        btn_row.addWidget(close_btn)
+        lay.addLayout(btn_row)
+
+        dlg.exec()
+
     def _apply_theme(self):
         tip_css = (
             "QToolTip { background-color: #1f1f26; color: #f4f4f6; border: 1px solid #3f3f46; padding: 6px 10px; border-radius: 6px; font-size: 12px; }"
@@ -238,6 +305,14 @@ class ScanproMainWindow(QMainWindow):
         muted = pal["text_muted"]
 
         self.footer_lbl.setStyleSheet(f"font-size: 11px; color: {muted};")
+        if hasattr(self, "version_lbl"):
+            self.version_lbl.setStyleSheet(f"font-size: 11px; font-weight: 600; color: {muted}; padding-left: 8px;")
+        if hasattr(self, "about_btn"):
+            border_c = "#3f3f46" if self.is_dark else "#d4d4d8"
+            self.about_btn.setStyleSheet(
+                f"QPushButton {{ font-size: 11px; color: {muted}; background: transparent; border: 1px solid {border_c}; border-radius: 4px; padding: 1px 8px; }}"
+                f"QPushButton:hover {{ color: {pal['text']}; border-color: #3b82f6; }}"
+            )
         self.hero_title.setStyleSheet(f"font-size: 16px; color: {pal['text']};")
         self.hero_sub.setStyleSheet(f"font-size: 13px; color: {pal['text_muted']};")
         self.search_icon_lbl.setPixmap(icon_search(muted, 20).pixmap(20, 20))
@@ -381,7 +456,7 @@ if __name__ == "__main__":
     QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
     if os.name == "nt":
         try:
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Scanpro.YouTubeDownloader.1.0.2")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Scanpro.YouTubeDownloader.1.0.3")
         except Exception:
             pass
     app = QApplication(sys.argv)

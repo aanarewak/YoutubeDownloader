@@ -2,6 +2,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import urllib.request
 from PySide6.QtCore import Qt, QThread, Signal
@@ -10,7 +11,7 @@ from PySide6.QtWidgets import (
     QProgressBar, QPushButton, QTextEdit, QVBoxLayout,
 )
 
-APP_VERSION = "1.0.2"
+APP_VERSION = "1.0.3"
 GITHUB_REPO = "aanarewak/YoutubeDownloader"
 
 
@@ -163,10 +164,33 @@ class ForcedUpdateDialog(QDialog):
         self.pbar.setValue(100)
         self.status_lbl.setText("Memasang pembaruan secara otomatis...")
         QApplication.processEvents()
-        subprocess.Popen(
-            [installer_path, "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS"],
-            close_fds=True,
-        )
+
+        try:
+            zone_file = installer_path + ":Zone.Identifier"
+            if os.path.exists(zone_file):
+                os.remove(zone_file)
+        except Exception:
+            pass
+
+        app_dir = os.path.dirname(os.path.abspath(sys.executable)) if getattr(sys, "frozen", False) else ""
+        target_exe = os.path.join(app_dir, "ScanproYT.exe") if app_dir else ""
+
+        bat_path = os.path.join(tempfile.gettempdir(), "scanproyt_auto_relaunch.bat")
+        bat_lines = [
+            "@echo off",
+            "timeout /t 2 /nobreak >nul",
+            f"start /wait "" "{installer_path}" /SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS",
+            "timeout /t 2 /nobreak >nul",
+        ]
+        if target_exe:
+            bat_lines.append(f"tasklist /FI "IMAGENAME eq ScanproYT.exe" | find /I "ScanproYT.exe" >nul || start "" "{target_exe}"")
+        bat_lines.append("del ""%~f0""")
+
+        with open(bat_path, "w", encoding="utf-8") as bf:
+            bf.write("\r\n".join(bat_lines))
+
+        creation_flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        subprocess.Popen(["cmd.exe", "/c", bat_path], creationflags=creation_flags, close_fds=True)
         os._exit(0)
 
 
