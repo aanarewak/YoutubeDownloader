@@ -46,8 +46,15 @@ def get_ffmpeg_path(custom_path: str = "") -> str:
 
 
 def get_deno_path() -> str:
-    deno = get_bundled_bin_dir() / "deno.exe"
-    return str(deno) if deno.exists() else ""
+    local_bin = get_app_data_dir() / "bin"
+    local_bin.mkdir(parents=True, exist_ok=True)
+    local_deno = local_bin / "deno.exe"
+    if local_deno.exists() and local_deno.stat().st_size > 10_000_000:
+        return str(local_deno)
+    bundled_deno = get_bundled_bin_dir() / "deno.exe"
+    if bundled_deno.exists():
+        return str(bundled_deno)
+    return ""
 
 
 def get_ytdlp_path() -> str:

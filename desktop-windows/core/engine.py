@@ -147,8 +147,36 @@ class ThumbnailWorker(QThread):
 class UpdateYtDlpWorker(QThread):
     finished_msg = Signal(str)
 
+    def _ensure_deno_runtime(self):
+        import shutil, tempfile, zipfile
+        from core.paths import get_app_data_dir, get_deno_path
+        if get_deno_path():
+            return
+        local_bin = get_app_data_dir() / "bin"
+        local_bin.mkdir(parents=True, exist_ok=True)
+        target_deno = local_bin / "deno.exe"
+        tmp_zip = Path(tempfile.gettempdir()) / "scanpro_deno_x64.zip"
+        try:
+            url = "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip"
+            req = urllib.request.Request(url, headers={"User-Agent": "ScanproYT-Updater"})
+            with urllib.request.urlopen(req, timeout=60) as resp, open(tmp_zip, "wb") as out_f:
+                shutil.copyfileobj(resp, out_f)
+            with zipfile.ZipFile(tmp_zip, "r") as zf:
+                for member in zf.namelist():
+                    if member.lower().endswith("deno.exe"):
+                        tmp_exe = local_bin / "deno.exe.tmp"
+                        with zf.open(member) as src, open(tmp_exe, "wb") as dst:
+                            shutil.copyfileobj(src, dst)
+                        tmp_exe.replace(target_deno)
+                        break
+        except Exception:
+            pass
+        finally:
+            tmp_zip.unlink(missing_ok=True)
+
     def run(self):
         try:
+            self._ensure_deno_runtime()
             proc = subprocess.run(
                 [get_ytdlp_path(), "-U"], capture_output=True, text=True,
                 encoding="utf-8", errors="replace", creationflags=NO_WINDOW
