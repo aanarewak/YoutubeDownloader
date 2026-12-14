@@ -66,7 +66,7 @@ class AppConfig:
 
     def get_strategy_chain(self) -> list[list[str]]:
         """Menyusun urutan strategi anti-blokir & resolusi penuh (1080p60 / 4K)."""
-        base = ["--force-ipv4", "--geo-bypass"]
+        base = ["--force-ipv4", "--geo-bypass", "--remote-components", "ejs:github"]
         js_spec = get_js_runtime_spec()
         if js_spec:
             base.extend(["--js-runtimes", js_spec])
@@ -76,13 +76,13 @@ class AppConfig:
             return [
                 [*base, "--cookies", cfile],
                 [*base, "--cookies", cfile, "--extractor-args", "youtube:player_client=web,tv,web_safari"],
-                [*base, "--extractor-args", "youtube:player_client=web,tv,web_safari"],
+                [*base, "--extractor-args", "youtube:player_client=tv,web_safari"],
                 [*base],
             ]
         return [
             [*base],
-            [*base, "--extractor-args", "youtube:player_client=web,tv,web_safari"],
-            [*base, "--extractor-args", "youtube:player_client=tv,web_safari,mweb"],
+            [*base, "--extractor-args", "youtube:player_client=tv,web_safari"],
+            [*base, "--extractor-args", "youtube:player_client=web_embedded,tv,mweb"],
         ]
 
     def logout_google(self):
