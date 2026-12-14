@@ -1,3 +1,8 @@
+try:
+    from core.updater import APP_VERSION
+except Exception:
+    APP_VERSION = "1.0.2"
+
 import ctypes
 import os
 import re
@@ -200,6 +205,17 @@ class ScanproMainWindow(QMainWindow):
         self.footer_lbl.setAlignment(Qt.AlignCenter)
         footer_layout.addWidget(self.footer_lbl, 1)
 
+        self.about_btn = QPushButton("About")
+        self.about_btn.setCursor(Qt.PointingHandCursor)
+        self.about_btn.setToolTip("Tentang Aplikasi & Informasi Versi")
+        self.about_btn.clicked.connect(self._show_about_dialog)
+        footer_layout.addWidget(self.about_btn, 0, Qt.AlignRight | Qt.AlignVCenter)
+
+        self.version_lbl = QLabel(f"v{APP_VERSION}")
+        self.version_lbl.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        self.version_lbl.setToolTip(f"Versi terpasang: v{APP_VERSION}")
+        footer_layout.addWidget(self.version_lbl, 0, Qt.AlignRight | Qt.AlignVCenter)
+
         main_layout.addWidget(self.footer_bar)
         self.setCentralWidget(root)
 
@@ -365,7 +381,7 @@ if __name__ == "__main__":
     QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
     if os.name == "nt":
         try:
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Scanpro.YouTubeDownloader.1.0.1")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Scanpro.YouTubeDownloader.1.0.2")
         except Exception:
             pass
     app = QApplication(sys.argv)

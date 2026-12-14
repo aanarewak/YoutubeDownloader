@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QProgressBar, QPushButton, QTextEdit, QVBoxLayout,
 )
 
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 GITHUB_REPO = "aanarewak/YoutubeDownloader"
 
 

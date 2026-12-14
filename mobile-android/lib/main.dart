@@ -144,7 +144,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  static const String kAppVersion = '1.0.1';
+  static const String kAppVersion = '1.0.2';
   static const String kGithubRepo = 'aanarewak/YoutubeDownloader';
   static const MethodChannel _engine = MethodChannel('id.my.scanpro.scanpro_yt/engine');
   static const EventChannel _progressChannel = EventChannel('id.my.scanpro.scanpro_yt/progress');
@@ -595,6 +595,67 @@ class _HomeScreenState extends State<HomeScreen> {
         await _showForcedUpdateDialog(bestVer, apkUrl, releaseNotes);
       }
     } catch (_) {}
+  }
+
+  Future<void> _showAboutAppDialog() async {
+    Future<void> openExternal(String url) async {
+      await Clipboard.setData(ClipboardData(text: url));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Tautan disalin ke clipboard: $url')));
+      }
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Row(
+          children: [
+            const Icon(Icons.play_circle_fill_rounded, color: Color(0xFFEF4444), size: 28),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Scanpro YT Downloader', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  Text('Versi v$kAppVersion â€¢ Android', style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant)),
+                ],
+              ),
+            ),
+          ],
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: const [
+              Text('Pengembang: Moh. Aan Khunaifi (Scanpro)', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+              SizedBox(height: 10),
+              Text(
+                'â€¢ Unduh video YouTube hingga 1080p60 / 4K & audio MP3 192kbps\n'
+                'â€¢ Playlist multi-select dengan antrean paralel\n'
+                'â€¢ Auto-Upscale video langsung di perangkat via FFmpeg\n'
+                'â€¢ Browser YT Tanpa Iklan (No Ads) & integrasi menu Share YouTube\n'
+                'â€¢ Login Akun Google & Auto-Update otomatis dari GitHub',
+                style: TextStyle(fontSize: 12.5, height: 1.45),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton.icon(
+            onPressed: () => openExternal('https://github.com/aanarewak/YoutubeDownloader'),
+            icon: const Icon(Icons.code_rounded, size: 18),
+            label: const Text('GitHub'),
+          ),
+          TextButton.icon(
+            onPressed: () => openExternal('https://saweria.co/aanarewak'),
+            icon: const Icon(Icons.favorite_rounded, size: 18),
+            label: const Text('Saweria'),
+          ),
+          FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Tutup')),
+        ],
+      ),
+    );
   }
 
   Future<void> _showForcedUpdateDialog(String newVersion, String apkUrl, String notes) async {
@@ -1401,6 +1462,11 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(isDark ? Icons.wb_sunny_rounded : Icons.nightlight_round,
                 color: isDark ? const Color(0xFFFBBF24) : null),
             onPressed: widget.onToggleTheme,
+          ),
+          IconButton(
+            tooltip: 'Tentang Aplikasi',
+            icon: const Icon(Icons.info_outline_rounded),
+            onPressed: _showAboutAppDialog,
           ),
           IconButton(
             tooltip: _isLoggedIn ? 'Akun Google Terhubung' : 'Login Akun Google',

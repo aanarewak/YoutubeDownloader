@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versi rilis Android (contoh: 1.0.1)'
+        description: 'Versi rilis Android (contoh: 1.0.2)'
         required: true
-        default: '1.0.1'
+        default: '1.0.2'
 
 permissions:
   contents: write
@@ -70,14 +70,14 @@ jobs:
         working-directory: mobile-android
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --split-per-abi
 
       - name: Prepare Release Assets & SHA256SUMS.txt
         shell: bash
         run: |
           VER="${{ steps.meta.outputs.version }}"
           mkdir -p release-assets
-          APK_SRC=$(find mobile-android/build/app/outputs/flutter-apk -name "*release*.apk" | head -n 1)
+          APK_SRC=$(find mobile-android/build/app/outputs/flutter-apk -name "*arm64-v8a-release*.apk" | head -n 1)
           cp "$APK_SRC" "release-assets/YouTube_Downloader_Android_v${VER}.apk"
           cd release-assets
           sha256sum "YouTube_Downloader_Android_v${VER}.apk" > SHA256SUMS.txt
