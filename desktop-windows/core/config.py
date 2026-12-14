@@ -75,14 +75,14 @@ class AppConfig:
             cfile = str(get_session_cookie_path())
             return [
                 [*base, "--cookies", cfile],
-                [*base, "--cookies", cfile, "--extractor-args", "youtube:player_client=web,tv,web_safari"],
-                [*base, "--extractor-args", "youtube:player_client=tv,web_safari"],
+                [*base, "--cookies", cfile, "--extractor-args", "youtube:player_client=web_safari,tv"],
+                [*base, "--extractor-args", "youtube:player_client=web_safari,tv,ios"],
                 [*base],
             ]
         return [
             [*base],
-            [*base, "--extractor-args", "youtube:player_client=tv,web_safari"],
-            [*base, "--extractor-args", "youtube:player_client=web_embedded,tv,mweb"],
+            [*base, "--extractor-args", "youtube:player_client=web_safari,tv"],
+            [*base, "--extractor-args", "youtube:player_client=ios,mweb,web_creator"],
         ]
 
     def logout_google(self):

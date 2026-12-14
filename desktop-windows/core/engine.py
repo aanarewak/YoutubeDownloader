@@ -242,7 +242,7 @@ class InfoWorker(QThread):
                         best_max_h = cur_max
                         data = parsed
                         used_args = strat_args
-                    if best_max_h >= 720:
+                    if best_max_h >= 1080:
                         break
                 else:
                     last_err = err
@@ -548,7 +548,7 @@ class DownloadTaskWorker(QThread):
                         pdata = json.loads(probe.stdout)
                         duration = float(pdata.get("duration") or duration)
                         max_h = max([int(f["height"]) for f in pdata.get("formats", []) if f.get("height")] or [0])
-                        if max_h >= 720 or strat == strategies[-1]:
+                        if max_h >= 1080 or strat == strategies[-1]:
                             need_upscale = target_height > max_h
                             break
 
