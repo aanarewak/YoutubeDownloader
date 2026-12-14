@@ -1,7 +1,7 @@
 import json
 import os
 from pathlib import Path
-from core.paths import get_app_data_dir, get_deno_path, get_session_cookie_path
+from core.paths import get_app_data_dir, get_js_runtime_spec, get_session_cookie_path
 
 if os.name == "nt":
     import winreg
@@ -65,11 +65,12 @@ class AppConfig:
         return bool(self.get("google_logged_in", False)) and cpath.exists() and cpath.stat().st_size > 50
 
     def get_strategy_chain(self) -> list[list[str]]:
-        """Menyusun urutan strategi anti-blokir & resolusi penuh (1080p60 / 4K) dengan Deno JS Runtime."""
+        """Menyusun urutan strategi anti-blokir & resolusi penuh (1080p60 / 4K)."""
         base = ["--force-ipv4", "--geo-bypass"]
-        deno = get_deno_path()
-        if deno:
-            base.extend(["--js-runtimes", f"deno:{deno}"])
+        js_spec = get_js_runtime_spec()
+        if js_spec:
+            base.extend(["--js-runtimes", js_spec])
+
         if self.is_authenticated():
             cfile = str(get_session_cookie_path())
             return [
@@ -81,7 +82,7 @@ class AppConfig:
         return [
             [*base],
             [*base, "--extractor-args", "youtube:player_client=web,tv,web_safari"],
-            [*base, "--extractor-args", "youtube:player_client=android_vr,tv,web_safari"],
+            [*base, "--extractor-args", "youtube:player_client=tv,web_safari,mweb"],
         ]
 
     def logout_google(self):

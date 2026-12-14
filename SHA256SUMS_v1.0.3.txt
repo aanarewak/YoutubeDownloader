@@ -1,11 +1,11 @@
 Scanpro YouTube Downloader & Auto-Upscaler v1.0.3 - Security Verification
 Repository            : https://github.com/aanarewak/YoutubeDownloader
 ============================================================================
-Windows Installer     : ScanproYT_Setup_v1.0.3.exe (165.23 MB)
-SHA-256 Installer     : cd4b193311e551c5f0e429b8f0fcf993ab9404f5c96306ab7c590583ff756417
+Windows Installer     : ScanproYT_Setup_v1.0.3.exe (165.81 MB)
+SHA-256 Installer     : 4434a1fe54dec1eceedc681786b79419d15b49ea253ddc1a018ca88202fa26f1
 
-Windows Portable      : ScanproYT_Portable_v1.0.3.zip (239.82 MB)
-SHA-256 Portable      : 7504b2daebf78cf1f005bdb7134110cfd84e2ef4c2ee340ad5c16e39f5b2d3a1
+Windows Portable      : ScanproYT_Portable_v1.0.3.zip (240.62 MB)
+SHA-256 Portable      : f39b70c641db986fb399cd0cfd6d58c09601fc988f812ff4fa3c18fbd3dfecf3
 
 Android APK (arm64)   : YouTube_Downloader_Android_v1.0.3.apk (39.11 MB)
 SHA-256 Android arm64 : c01133f356cbad7933812d16a8d58ccefab17ef01b0cff6995c39642e53a8c1e

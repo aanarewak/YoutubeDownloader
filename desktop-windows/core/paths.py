@@ -45,15 +45,14 @@ def get_ffmpeg_path(custom_path: str = "") -> str:
     return str(get_bundled_bin_dir() / "ffmpeg.exe")
 
 
-def get_deno_path() -> str:
+def get_js_runtime_spec() -> str:
+    qjs = get_bundled_bin_dir() / "qjs.exe"
+    if qjs.exists():
+        return f"quickjs:{qjs}"
     local_bin = get_app_data_dir() / "bin"
-    local_bin.mkdir(parents=True, exist_ok=True)
     local_deno = local_bin / "deno.exe"
     if local_deno.exists() and local_deno.stat().st_size > 10_000_000:
-        return str(local_deno)
-    bundled_deno = get_bundled_bin_dir() / "deno.exe"
-    if bundled_deno.exists():
-        return str(bundled_deno)
+        return f"deno:{local_deno}"
     return ""
 
 
@@ -63,6 +62,6 @@ def get_ytdlp_path() -> str:
     target_ytdlp = local_bin / "yt-dlp.exe"
     bundled_ytdlp = get_bundled_bin_dir() / "yt-dlp.exe"
     if bundled_ytdlp.exists():
-        if (not target_ytdlp.exists()) or (bundled_ytdlp.stat().st_size != target_ytdlp.stat().st_size):
+        if (not target_ytdlp.exists()) or (bundled_ytdlp.stat().st_mtime > target_ytdlp.stat().st_mtime + 60):
             shutil.copy2(bundled_ytdlp, target_ytdlp)
     return str(target_ytdlp)

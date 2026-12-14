@@ -373,7 +373,7 @@ class DownloadTaskWorker(QThread):
 
     def _build_base_ytdlp_args(self, ffmpeg: str, strat_args: list[str]) -> list[str]:
         args = [
-            "--continue", "--retries", "infinite", "--fragment-retries", "infinite",
+            "--continue", "--retries", "3", "--fragment-retries", "5",
             "--progress", "--newline", "--no-playlist",
             "--progress-template",
             "download:PROG_DL::%(progress._percent_str)s::%(progress._speed_str)s",
@@ -420,6 +420,7 @@ class DownloadTaskWorker(QThread):
         time_re = re.compile(r"time=(\d+):(\d+):(\d+(?:\.\d+)?)")
         speed_re = re.compile(r"speed=\s*([0-9.]+x)")
         captured_path = ""
+        self._last_error_line = ""
 
         for raw_line in self._iter_unbuffered_lines(self._proc):
             line = raw_line.strip()
@@ -428,6 +429,9 @@ class DownloadTaskWorker(QThread):
             if self._cancelled:
                 self._proc.terminate()
                 return False, ""
+
+            if "ERROR:" in line:
+                self._last_error_line = line.split("ERROR:", 1)[1].strip()[:90]
 
             if line.startswith("FINAL_PATH::"):
                 captured_path = line.split("FINAL_PATH::", 1)[1].strip()
@@ -529,7 +533,7 @@ class DownloadTaskWorker(QThread):
                         self.completed.emit(guess)
                         return
                 if not self._cancelled:
-                    self.failed.emit("Gagal mengunduh audio MP3.")
+                    self.failed.emit(getattr(self, "_last_error_line", "") or "Gagal mengunduh audio MP3.")
                 return
 
             need_upscale = (upscale_mode == "force")
@@ -571,7 +575,7 @@ class DownloadTaskWorker(QThread):
                         self.completed.emit(guess)
                         return
                 if not self._cancelled:
-                    self.failed.emit("Gagal mengunduh video.")
+                    self.failed.emit(getattr(self, "_last_error_line", "") or "Gagal mengunduh video.")
                 return
 
             job_tag = uuid.uuid4().hex[:6]
@@ -596,7 +600,7 @@ class DownloadTaskWorker(QThread):
 
             if not ok_dl or not src_path or not Path(src_path).exists():
                 if not self._cancelled:
-                    self.failed.emit("Gagal mengunduh sumber video.")
+                    self.failed.emit(getattr(self, "_last_error_line", "") or "Gagal mengunduh sumber video.")
                 return
 
             final_file = out_dir / f"{title} [{target_height}p Upscale].mp4"
