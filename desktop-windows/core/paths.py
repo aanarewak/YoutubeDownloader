@@ -27,7 +27,11 @@ def get_base_dir() -> Path:
 
 
 def get_bundled_bin_dir() -> Path:
-    return get_base_dir() / "bin"
+    bdir = get_base_dir() / "bin"
+    bdir_str = str(bdir)
+    if bdir.exists() and bdir_str not in os.environ.get("PATH", ""):
+        os.environ["PATH"] = bdir_str + os.pathsep + os.environ.get("PATH", "")
+    return bdir
 
 
 def get_icon_path() -> str:
@@ -41,12 +45,17 @@ def get_ffmpeg_path(custom_path: str = "") -> str:
     return str(get_bundled_bin_dir() / "ffmpeg.exe")
 
 
+def get_deno_path() -> str:
+    deno = get_bundled_bin_dir() / "deno.exe"
+    return str(deno) if deno.exists() else ""
+
+
 def get_ytdlp_path() -> str:
     local_bin = get_app_data_dir() / "bin"
     local_bin.mkdir(parents=True, exist_ok=True)
     target_ytdlp = local_bin / "yt-dlp.exe"
-    if not target_ytdlp.exists():
-        bundled_ytdlp = get_bundled_bin_dir() / "yt-dlp.exe"
-        if bundled_ytdlp.exists():
+    bundled_ytdlp = get_bundled_bin_dir() / "yt-dlp.exe"
+    if bundled_ytdlp.exists():
+        if (not target_ytdlp.exists()) or (bundled_ytdlp.stat().st_size != target_ytdlp.stat().st_size):
             shutil.copy2(bundled_ytdlp, target_ytdlp)
     return str(target_ytdlp)
