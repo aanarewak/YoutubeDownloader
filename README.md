@@ -1,4 +1,5 @@
 # YouTube Downloader & Auto-Upscaler (ScanproYT)
+> **Language:** **English** | [Bahasa Indonesia](README.id.md)
 
 [![Download Windows](https://img.shields.io/badge/Download-Windows%20(64--bit)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/aanarewak/YoutubeDownloader/releases/download/windows-v1.0.3/ScanproYT_Setup_v1.0.3.exe)
 [![Download Android](https://img.shields.io/badge/Download-Android%20(APK)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/aanarewak/YoutubeDownloader/releases/download/android-v1.0.3/YouTube_Downloader_Android_v1.0.3.apk)
